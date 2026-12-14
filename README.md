@@ -25,6 +25,33 @@ Instansi default dikonfigurasi sebagai **SMK Negeri 1 Nusantara** dan seluruh pr
 
 ---
 
+## Alur Sistem (User Flow)
+
+```mermaid
+flowchart TD
+    A["Calon Siswa Buka Portal (/)"] --> B["Isi Formulir & Upload Berkas (/daftar)"]
+    B --> C["Simpan ke MySQL + Generate Nomor PPDB-YYYY-XXXX"]
+    C --> D["Cetak Kartu Bukti Pendaftaran (/bukti-pendaftaran/{no})"]
+    C --> E["Status Awal: Menunggu Verifikasi (pending)"]
+
+    F["Panitia Login Admin (/login)"] --> G["Dashboard & Daftar Pendaftar (/admin/pendaftar)"]
+    G --> H["Periksa Biodata & Berkas Terunggah"]
+    H --> I{"Update Status & Catatan Admin"}
+    I -->|Terverifikasi / Diterima / Ditolak| J["Simpan Status & verified_at"]
+    G --> K["Export Rekap CSV (/admin/pendaftar/export-csv)"]
+
+    J --> L["Calon Siswa Cek Status (/cek-status)"]
+    E --> L
+```
+
+1. **Akses Portal & Informasi (`/`):** Calon siswa melihat kuota jurusan, jadwal gelombang aktif, dan pengumuman terbaru.
+2. **Pendaftaran Online (`/daftar`):** Calon siswa memilih gelombang serta jurusan, mengisi biodata lengkap, dan mengunggah berkas opsional (Pas Foto, Kartu Keluarga, Ijazah/SKL).
+3. **Bukti Pendaftaran (`/bukti-pendaftaran/{registrationNumber}`):** Sistem membuat nomor registrasi unik berformat `PPDB-YYYY-XXXX` dan menampilkan kartu bukti siap cetak (`pending`).
+4. **Verifikasi Panitia (`/login` -> `/admin/pendaftar`):** Admin memeriksa berkas pendaftar, memperbarui status seleksi (`pending`, `verified`, `accepted`, `rejected`) beserta catatan panitia, serta dapat mengunduh rekap CSV.
+5. **Cek Status Mandiri (`/cek-status`):** Calon siswa mencari hasil seleksi menggunakan Nomor Pendaftaran atau NISN tanpa menampilkan data sensitif seperti NIK, alamat, atau nomor HP orang tua.
+
+---
+
 ## Fitur Utama
 
 ### 1. Portal Publik (Calon Siswa & Orang Tua)
