@@ -1,10 +1,17 @@
 # Sistem Informasi PPDB Online (Laravel + MySQL)
 
-**Projek UAS — Pemrograman Web Lanjutan**
+**Projek UAS - Pemrograman Web Lanjutan**
 
-Aplikasi web **Penerimaan Peserta Didik Baru (PPDB) Online** berbasis **Laravel** dan **MySQL** untuk mendigitalisasi proses pendaftaran peserta didik baru secara daring—mulai dari portal informasi publik, formulir pendaftaran online beserta unggah berkas, pencetakan kartu bukti pendaftaran, pengecekan status seleksi secara mandiri, hingga panel administrasi panitia untuk verifikasi dan ekspor data.
+Aplikasi web **Penerimaan Peserta Didik Baru (PPDB) Online** berbasis **Laravel** dan **MySQL** untuk mendigitalisasi proses pendaftaran peserta didik baru secara daring - mulai dari portal informasi publik, formulir pendaftaran online beserta unggah berkas, pencetakan kartu bukti pendaftaran, pengecekan status seleksi secara mandiri, hingga panel administrasi panitia untuk verifikasi dan ekspor data.
 
 Instansi default dikonfigurasi sebagai **SMK Negeri 1 Nusantara** dan seluruh profil sekolah maupun teks hero dapat diubah secara dinamis melalui menu **Pengaturan Sekolah** di panel admin.
+
+## Demo Langsung (Live Production)
+
+- **Portal Publik:** https://ppdb.simagangapp.my.id
+- **Formulir Pendaftaran:** https://ppdb.simagangapp.my.id/daftar
+- **Cek Status Seleksi:** https://ppdb.simagangapp.my.id/cek-status
+- **Panel Admin:** https://ppdb.simagangapp.my.id/login (`admin@ppdb.test` / `password`)
 
 ---
 
@@ -138,9 +145,9 @@ Instansi default dikonfigurasi sebagai **SMK Negeri 1 Nusantara** dan seluruh pr
   - Email: `admin@ppdb.test`
   - Password: `password`
 - **Contoh Cek Status (`http://127.0.0.1:8000/cek-status`):**
-  - `PPDB-2026-0001` / NISN `0091234561` — Ahmad Fauzi (**Diterima**)
-  - `PPDB-2026-0002` / NISN `0091234562` — Siti Nurhaliza (**Terverifikasi**)
-  - `PPDB-2026-0003` / NISN `0091234563` — Raka Pratama (**Menunggu Verifikasi**)
+  - `PPDB-2026-0001` / NISN `0091234561` - Ahmad Fauzi (**Diterima**)
+  - `PPDB-2026-0002` / NISN `0091234562` - Siti Nurhaliza (**Terverifikasi**)
+  - `PPDB-2026-0003` / NISN `0091234563` - Raka Pratama (**Menunggu Verifikasi**)
 
 ---
 
